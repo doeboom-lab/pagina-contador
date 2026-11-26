@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edinson Gil · Contador Público</title>
+<meta name="description" content="Contabilidad, impuestos y nómina para independientes y pequeñas empresas. Agenda una asesoría gratuita de 20 minutos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#F3F6F2; --blanco:#FDFEFD; --tinta:#16293D; --suave:#4A5D6E;
+  --linea:#BFD0C4; --borde:#7C9487; --cuenta:#1F6F5C; --cuenta-osc:#17554A; --resalte:#F4D35E;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{font:400 1.0625rem/1.6 "Instrument Sans",system-ui,sans-serif;color:var(--tinta);background:var(--papel)}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+h1{font-size:clamp(2.4rem,6vw,4rem);margin-bottom:1.25rem}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:1.75rem}
+h3{font-size:1.35rem}
+p{max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cuenta);outline-offset:3px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+section{padding:4.5rem 0}
+
+/* Encabezado */
+header{position:sticky;top:0;z-index:5;background:var(--papel);border-bottom:1px solid var(--linea)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.9rem;padding-bottom:.9rem}
+.marca{font-family:Newsreader,Georgia,serif;font-size:1.3rem;font-weight:600;text-decoration:none}
+.marca small{display:block;font:400 .85rem "Instrument Sans",system-ui,sans-serif;color:var(--suave)}
+nav{display:flex;align-items:center;gap:1.5rem}
+nav a{text-decoration:none}
+nav a:not(.btn):hover{text-decoration:underline}
+
+/* Botones */
+.btn{display:inline-block;background:var(--cuenta);color:#fff;padding:.8rem 1.4rem;border:1.5px solid var(--cuenta);border-radius:4px;font:600 1rem "Instrument Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--cuenta-osc);border-color:var(--cuenta-osc)}
+.btn.sec{background:transparent;color:var(--tinta);border-color:var(--tinta)}
+.btn.sec:hover{background:var(--tinta);color:var(--papel)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hero p.lead{font-size:1.2rem;color:var(--suave);margin-bottom:1.75rem}
+.acciones{display:flex;flex-wrap:wrap;gap:.75rem}
+
+/* Calculadora: la pieza memorable */
+.hoja{background:var(--blanco);border:1px solid var(--linea);border-radius:6px;padding:1.5rem}
+.hoja h2{font-size:1.5rem;margin-bottom:.25rem}
+.hoja .nota{color:var(--suave);font-size:.95rem;margin-bottom:1.25rem}
+label{display:block;font-weight:500;margin-bottom:.3rem}
+input,select,textarea{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid var(--borde);border-radius:4px;padding:.65rem .75rem}
+.fila{display:grid;grid-template-columns:1fr 7rem;gap:.75rem;margin-bottom:.9rem}
+.check{display:flex;align-items:center;gap:.5rem;margin-bottom:1.1rem}
+.check input{width:auto}
+.check label{margin:0;font-weight:400}
+.renglones div{display:flex;justify-content:space-between;align-items:baseline;padding:.7rem 0;border-bottom:1px solid var(--linea);font-variant-numeric:tabular-nums}
+.renglones .total{border-bottom:2px solid var(--tinta);font-weight:600}
+.renglones .total strong{font:600 1.9rem Newsreader,Georgia,serif;background:linear-gradient(transparent 55%,var(--resalte) 55%);padding:0 .25rem}
+.aviso{color:var(--suave);font-size:.85rem;margin-top:.9rem}
+
+/* Servicios como libro contable */
+.libro{list-style:none;padding:0;border-top:2px solid var(--tinta)}
+.libro li{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:.5rem 2rem;padding:1.25rem 0;border-bottom:1px solid var(--linea)}
+.libro .para{color:var(--suave)}
+
+/* Proceso (sí es una secuencia) */
+.pasos{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;counter-reset:paso}
+.pasos li{counter-increment:paso;border-top:2px solid var(--tinta);padding-top:1rem}
+.pasos li::before{content:counter(paso);font:600 2rem Newsreader,Georgia,serif;display:block;margin-bottom:.25rem}
+.pasos h3{margin-bottom:.4rem}
+
+/* Preguntas */
+details{border-bottom:1px solid var(--linea);padding:1rem 0;max-width:46rem}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:.6rem;color:var(--suave)}
+
+/* Contacto */
+.contacto{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem}
+form div{margin-bottom:1rem}
+textarea{min-height:7rem;resize:vertical}
+.datos p{margin-bottom:.9rem}
+.datos strong{display:block}
+
+footer{border-top:1px solid var(--linea);padding:1.5rem 0;color:var(--suave);font-size:.95rem}
+
+@media (max-width:820px){
+  .hero,.contacto,.pasos{grid-template-columns:1fr}
+  .libro li{grid-template-columns:1fr}
+  section{padding:3.25rem 0}
+  nav a:not(.btn){display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="marca" href="#inicio">Edinson Gil<small>Contador Público</small></a>
+    <nav aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#proceso">Cómo trabajo</a>
+      <a href="#preguntas">Preguntas</a>
+      <a class="btn" href="#contacto">Agendar asesoría</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <section>
+    <div class="wrap hero">
+      <div>
+        <h1>Tus números en orden y tus impuestos al día.</h1>
+        <p class="lead">Llevo la contabilidad, la nómina y las declaraciones de independientes y pequeñas empresas, para que tú te dediques a vender.</p>
+        <div class="acciones">
+          <a class="btn" href="#contacto">Agendar asesoría gratis</a>
+          <a class="btn sec" href="#servicios">Ver servicios</a>
+        </div>
+      </div>
+
+      <div class="hoja">
+        <h2>Calcula el IVA de una venta</h2>
+        <p class="nota">Escribe el valor y mira el desglose al instante.</p>
+        <div class="fila">
+          <div>
+            <label for="valor">Valor</label>
+            <input id="valor" type="number" min="0" step="1000" value="1000000" inputmode="numeric">
+          </div>
+          <div>
+            <label for="tasa">IVA (%)</label>
+            <input id="tasa" type="number" min="0" max="100" step="1" value="19" inputmode="decimal">
+          </div>
+        </div>
+        <div class="check">
+          <input id="incluido" type="checkbox">
+          <label for="incluido">El valor ya incluye IVA</label>
+        </div>
+        <div class="renglones" aria-live="polite">
+          <div><span>Base gravable</span><span id="base"></span></div>
+          <div><span>IVA</span><span id="iva"></span></div>
+          <div class="total"><span>Total a cobrar</span><strong id="total"></strong></div>
+        </div>
+        <p class="aviso">Cálculo de referencia. La tarifa aplicable depende de cada producto o servicio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="wrap">
+      <h2>Servicios</h2>
+      <ul class="libro">
+        <li>
+          <h3>Contabilidad mensual</h3>
+          <p>Registro de ingresos y gastos, estados financieros y un reporte claro cada mes.</p>
+          <p class="para">Tiendas, restaurantes y pequeñas empresas.</p>
+        </li>
+        <li>
+          <h3>Declaraciones de impuestos</h3>
+          <p>Renta, IVA y retenciones presentadas a tiempo y sin sorpresas.</p>
+          <p class="para">Independientes y empresas.</p>
+        </li>
+        <li>
+          <h3>Nómina y seguridad social</h3>
+          <p>Liquidación de sueldos, prestaciones y pago de aportes.</p>
+          <p class="para">Equipos de 1 a 50 personas.</p>
+        </li>
+        <li>
+          <h3>Creación de empresas</h3>
+          <p>Constitución, registro tributario y permisos, con acompañamiento en cada trámite.</p>
+          <p class="para">Emprendedores que están arrancando.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="proceso">
+    <div class="wrap">
+      <h2>Cómo trabajo</h2>
+      <ol class="pasos">
+        <li>
+          <h3>Hablamos 20 minutos</h3>
+          <p>Me cuentas cómo funciona tu negocio. Esta primera llamada no tiene costo.</p>
+        </li>
+        <li>
+          <h3>Ordenamos tu información</h3>
+          <p>Te indico qué documentos enviar y yo me encargo de organizarlos.</p>
+        </li>
+        <li>
+          <h3>Recibes tu reporte cada mes</h3>
+          <p>Ves cuánto vendiste, cuánto gastaste y qué impuestos vienen.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="preguntas">
+    <div class="wrap">
+      <h2>Preguntas frecuentes</h2>
+      <details>
+        <summary>¿Cuánto cuesta el servicio?</summary>
+        <p>Depende del volumen de movimientos de tu negocio. Después de la primera llamada te envío una propuesta con precio fijo mensual.</p>
+      </details>
+      <details>
+        <summary>¿Trabajas con personas que no tienen empresa?</summary>
+        <p>Sí. Atiendo a independientes y freelancers que necesitan declarar sus ingresos y organizar sus gastos.</p>
+      </details>
+      <details>
+        <summary>¿Atiendes de forma virtual?</summary>
+        <p>Sí. Recibimos los documentos por correo o WhatsApp y las reuniones son por videollamada.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="wrap contacto">
+      <div>
+        <h2>Agenda tu asesoría gratis</h2>
+        <form id="formulario">
+          <div>
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" required autocomplete="name">
+          </div>
+          <div>
+            <label for="telefono">Teléfono</label>
+            <input id="telefono" name="telefono" type="tel" required autocomplete="tel">
+          </div>
+          <div>
+            <label for="tema">¿En qué te puedo ayudar?</label>
+            <textarea id="tema" name="tema" required placeholder="Ej: quiero declarar renta como independiente"></textarea>
+          </div>
+          <button class="btn" type="submit">Enviar por WhatsApp</button>
+        </form>
+      </div>
+      <div class="datos">
+        <h2>Datos de contacto</h2>
+        <p><strong>WhatsApp</strong>+57 300 123 4567</p>
+        <p><strong>Correo</strong>hola@lauramirez.com</p>
+        <p><strong>Horario</strong>Lunes a viernes, 8:00 a. m. a 5:00 p. m.</p>
+        <p><strong>Ciudad</strong>Atención virtual en todo el país</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Laura Ramírez, Contadora Pública. Página de demostración.</div>
+</footer>
+
+<script>
+  // Ajusta estos valores a tu país y tu número
+  const MONEDA = 'COP';
+  const IDIOMA = 'es-CO';
+  const WHATSAPP = '573001234567'; // código de país + número, sin + ni espacios
+
+  const $ = id => document.getElementById(id);
+  const dinero = n => new Intl.NumberFormat(IDIOMA, {style:'currency', currency:MONEDA, maximumFractionDigits:0}).format(n);
+
+  function calcular(){
+    const valor = Math.max(parseFloat($('valor').value) || 0, 0);
+    const tasa = Math.max(parseFloat($('tasa').value) || 0, 0) / 100;
+    const base = $('incluido').checked ? valor / (1 + tasa) : valor;
+    const iva = base * tasa;
+    $('base').textContent = dinero(base);
+    $('iva').textContent = dinero(iva);
+    $('total').textContent = dinero(base + iva);
+  }
+  ['valor','tasa','incluido'].forEach(id => $(id).addEventListener('input', calcular));
+  calcular();
+
+  $('formulario').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const mensaje = `Hola Edinson, soy ${f.get('nombre')}. ${f.get('tema')}. Mi teléfono es ${f.get('telefono')}.`;
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`, '_blank', 'noopener');
+  });
+</script>
+</body>
+</html>
